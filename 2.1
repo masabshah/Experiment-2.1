@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: none;
+    }
+    .counter {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 14px;
+      color: #555;
+    }
+    .limit-reached {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Live Character Counter</h2>
+    <textarea id="textInput" maxlength="100" placeholder="Type something..."></textarea>
+    <div id="charCounter" class="counter">0 / 100</div>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const charCounter = document.getElementById('charCounter');
+    const maxLength = textInput.getAttribute('maxlength');
+
+    textInput.addEventListener('input', () => {
+      const length = textInput.value.length;
+      charCounter.textContent = `${length} / ${maxLength}`;
+      
+      if (length == maxLength) {
+        charCounter.classList.add('limit-reached');
+      } else {
+        charCounter.classList.remove('limit-reached');
+      }
+    });
+  </script>
+
+</body>
+</html>
